@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý Thư viện NHC</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="quanli.css">
+</head>
+<body>
+
+<div class="container">
+    <div class="header-action" style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px;">
+        <a href="index.html" class="btn-back" style="text-decoration: none; color: #aaa; font-size: 0.9rem;">
+            <i class="fa-solid fa-arrow-left"></i> Quay lại trang chủ
+        </a>
+    </div>
+    
+    <h2 class="main-title"><i class="fa-solid fa-book-atlas"></i> Hệ thống Quản lý Sách</h2>
+
+    <div class="filter-section">
+        <div class="button-group">
+            <button class="btn-filter active" data-type="all">Tất cả</button>
+            <button class="btn-filter lop-10" data-type="10">Khối 10</button>
+            <button class="btn-filter lop-11" data-type="11">Khối 11</button>
+            <button class="btn-filter lop-12" data-type="12">Khối 12</button>
+            <button class="btn-filter tham-khao" data-type="tk">Tham khảo</button>
+            <button class="btn-filter giao-vien" data-type="gv">Giáo viên</button>
+        </div>
+
+        <div class="search-section">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="searchInput" placeholder="Tìm tên sách hoặc tác giả...">
+        </div>
+    </div>
+
+    <div class="add-book-form">
+        <h3><i class="fa-solid fa-plus-circle"></i> Thêm / Cập nhật sách</h3>
+        <div class="input-row" style="display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 2fr; gap: 10px; margin-bottom: 10px;">
+            <input type="text" id="titleInput" placeholder="Tên sách">
+            <input type="text" id="authorInput" placeholder="Tác giả">
+            <input type="text" id="typeInput" placeholder="Loại (10, 11, 12, tk, gv)">
+            <input type="number" id="quantityInput" placeholder="Số lượng" min="0"> 
+          <input type="text" id="imageInput" placeholder="Link ảnh sách (URL)" autocomplete="off">
+        </div>
+        <textarea id="descInput" placeholder="Nhập tóm tắt nội dung sách..." style="width: 100%; min-height: 80px; margin-bottom: 10px; padding: 10px; border-radius: 8px; background: #222; border: 1px solid #444; color: white;"></textarea>
+        <button class="btn-add" id="addBtn">Lưu sách vào hệ thống</button>
+    </div>
+
+    <hr style="border: 0.5px solid #333; margin: 40px 0;">
+
+    <div id="bookGrid" class="book-grid"></div>
+</div>
+
+<div id="bookDetailModal" class="modal" style="display: none;">
+    <div class="modal-content detail-content">
+        <span class="close-detail" onclick="closeBookModal()">&times;</span>
+        <div class="detail-body">
+            <img id="modalImg" src="" alt="Bìa sách">
+            <div class="detail-info">
+                <h2 id="modalTitle" style="color: #6c5ce7; margin-bottom: 15px;"></h2>
+                <p><strong><i class="fa-solid fa-user-nib"></i> Tác giả:</strong> <span id="modalAuthor"></span></p>
+                <p><strong><i class="fa-solid fa-tags"></i> Phân loại:</strong> <span id="modalType"></span></p>
+                <p><strong><i class="fa-solid fa-layer-group"></i> Số lượng kho:</strong> <span id="modalQty">0</span> cuốn</p>
+                
+                <div class="modal-desc-container" style="margin-top: 20px; border-top: 1px solid #444; padding-top: 15px;">
+                    <p id="modalDesc" style="color: #bbb; line-height: 1.8;"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="adminModal" class="admin-auth-modal" style="display: none;">
+    <div class="admin-auth-content">
+        <div class="admin-icon"><i class="fa-solid fa-shield-halved"></i></div>
+        <h3>Xác thực Admin</h3>
+        <p>Vui lòng nhập mật khẩu hệ thống</p>
+        <input type="password" id="adminPassInput" placeholder="••••••••">
+        <div class="admin-auth-btns" style="display: flex; gap: 10px; margin-top: 20px;">
+            <button id="confirmAdminBtn" class="btn-add" style="flex: 1; padding: 10px;">Xác nhận</button>
+            <button id="cancelAdminBtn" style="flex: 1; background: #444; border: none; color: white; border-radius: 8px; cursor: pointer;">Hủy</button>
+        </div>
+    </div>
+</div>
+
+<script src="quanli.js"></script>
+</body>
+</html>

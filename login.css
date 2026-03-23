@@ -1,0 +1,129 @@
+/* NỀN CHUYỂN ĐỘNG SANG TRỌNG */
+body {
+    margin: 0;
+    height: 100vh;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Đổi font cho hiện đại */
+
+    /* Đổi tông màu sang xanh đậm/tím để tiệp với trang Người dùng */
+    background: linear-gradient(270deg, #1a1a2e, #16213e, #0f3460, #1a1a2e);
+    background-size: 600% 600%;
+    animation: gradientMove 15s ease infinite;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* ANIMATION NỀN */
+@keyframes gradientMove {
+    0% { background-position: 0% 50% }
+    50% { background-position: 100% 50% }
+    100% { background-position: 0% 50% }
+}
+
+/* KHUNG LOGIN (GLASSMORPHISM) */
+.container {
+    position: relative;
+    width: 380px; /* Tăng nhẹ chiều rộng */
+    padding: 40px;
+    border-radius: 25px;
+
+    /* Hiệu ứng kính mờ trong suốt hơn */
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px); /* Hỗ trợ Safari */
+
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    text-align: center;
+    color: white;
+    transition: transform 0.3s ease;
+}
+
+/* Hiệu ứng rê chuột vào khung */
+.container:hover {
+    transform: scale(1.02);
+}
+
+/* INPUT TỐI GIẢN */
+input {
+    width: 100%; /* Full rộng khung */
+    padding: 12px 15px;
+    margin: 12px 0;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.05);
+    color: white;
+    box-sizing: border-box; /* Tránh tràn viền */
+    outline: none;
+    transition: 0.3s;
+}
+
+input::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+input:focus {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: #4ecca3; /* Màu xanh lá đặc trưng trang người dùng */
+    box-shadow: 0 0 10px rgba(78, 204, 163, 0.3);
+}
+
+/* BUTTON NỔI BẬT */
+button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 20px;
+    border: none;
+    border-radius: 12px;
+    background: #4ecca3; /* Đổi sang màu xanh Primary */
+    color: #1a1a2e;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+button:hover {
+    background: #45b291;
+    box-shadow: 0 5px 15px rgba(78, 204, 163, 0.4);
+    transform: translateY(-2px);
+}
+
+/* TEXT */
+h2 {
+    margin-bottom: 20px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    color: #4ecca3;
+}
+
+#message {
+    font-size: 13px;
+    margin-top: 15px;
+    min-height: 18px;
+}
+
+/* ICON SÁCH XUNG QUANH */
+.book-icon {
+    position: absolute;
+    font-size: 35px;
+    color: #4ecca3;
+    filter: drop-shadow(0 0 5px rgba(78, 204, 163, 0.5));
+    animation: float 4s ease-in-out infinite;
+}
+
+/* VỊ TRÍ ICON CÁCH RA XA MỘT CHÚT */
+.book1 { top: -35px; left: -35px; }
+.book2 { top: -35px; right: -35px; }
+.book3 { bottom: -35px; left: -35px; }
+.book4 { bottom: -35px; right: -35px; }
+
+/* ANIMATION BAY */
+@keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-15px) rotate(10deg); }
+}

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Đăng nhập - NHC Library</title>
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+    <div class="container">
+        <div class="book-icon book1">📖</div>
+        <div class="book-icon book2">📚</div>
+        <div class="book-icon book3">🔖</div>
+        <div class="book-icon book4">💡</div>
+
+        <h2 id="title">Đăng ký tài khoản</h2>
+        
+        <div id="regArea">
+            <input id="regName" placeholder="Tên hiển thị (VD: Nguyễn Văn A)">
+            <input id="regClass" placeholder="Lớp (VD: 12A1)">
+            <input id="regId" placeholder="Mã học sinh">
+            <input id="regEmail" type="email" placeholder="Tài khoản (Gmail)">
+            <input id="regPass" type="password" placeholder="Mật khẩu">
+            <button onclick="register()">ĐĂNG KÝ</button>
+            <p>Đã có tài khoản? <span class="switch" onclick="toggleForm(true)">Đăng nhập ngay</span></p>
+        </div>
+
+        <div id="loginArea" style="display:none;">
+            <input id="loginEmail" placeholder="Nhập tài khoản (Gmail)">
+            <input id="loginPass" type="password" placeholder="Mật khẩu">
+            <button onclick="login()">ĐĂNG NHẬP</button>
+            <p>Chưa có tài khoản? <span class="switch" onclick="toggleForm(false)">Đăng ký tại đây</span></p>
+        </div>
+        
+        <p id="message"></p>
+    </div>
+    <script src="login.js"></script>
+</body>
+</html>

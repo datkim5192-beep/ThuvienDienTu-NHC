@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phiếu Mượn Sách - NHC Library</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="muontra.css">
+</head>
+<body>
+    <div class="container">
+        <div class="borrow-card">
+            <h2><i class="fas fa-file-signature"></i> PHIẾU MƯỢN SÁCH</h2>
+            
+            <form id="borrowForm">
+                <div class="input-group">
+                    <label><i class="fas fa-clock"></i> Thời gian hệ thống</label>
+                    <input type="datetime-local" id="borrowTime" required>
+                </div>
+
+                <div class="input-row" style="display: flex; gap: 10px;">
+                    <div class="input-group" style="flex: 2;">
+                        <label>Họ và tên</label>
+                        <input type="text" id="userName" readonly placeholder="Họ tên...">
+                    </div>
+                    <div class="input-group" style="flex: 1;">
+                        <label>Lớp</label>
+                        <input type="text" id="className" readonly placeholder="Lớp...">
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label><i class="fas fa-id-card"></i> Mã học sinh</label>
+                    <input type="text" id="studentId" readonly style="background: rgba(78, 204, 163, 0.1); color: #4ecca3; font-weight: bold;">
+                </div>
+
+                <hr style="border: 0; border-top: 1px solid rgba(255,255,255,0.1); margin: 20px 0;">
+
+                <div class="input-group">
+                    <label style="color: #4ecca3;"><i class="fas fa-search"></i> Chọn sách từ kho</label>
+                    <input type="text" id="bookSearch" placeholder="Nhập tên hoặc mã sách..." oninput="filterBooks()" autocomplete="off">
+                    <div id="suggestionBox" class="suggestion-list"></div>
+                    <input type="hidden" id="selectedBookId">
+                </div>
+
+                <div class="input-group">
+                    <label>Số lượng mượn</label>
+                    <input type="number" id="borrowQty" value="1" min="1" max="5">
+                </div>
+
+                <div class="btn-group">
+                    <button type="submit" id="btnConfirm">XÁC NHẬN MƯỢN</button>
+                    <a href="nguoidung.html" class="btn-back">Quay lại hồ sơ</a>
+                </div>
+            </form>
+        </div>
+    </div>
+    <script src="muontra.js"></script>
+</body>
+</html>

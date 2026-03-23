@@ -1,0 +1,207 @@
+/* --- 1. CÀI ĐẶT CHUNG --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+    font-family: 'Segoe UI', Roboto, sans-serif;
+    color: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow-x: hidden;
+    padding: 20px;
+}
+
+/* --- 2. HIỆU ỨNG XUẤT HIỆN TRANG --- */
+@keyframes pageShow {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.container {
+    animation: pageShow 0.6s ease-out;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+/* --- 3. THIẾT KẾ THẺ MƯỢN TRẢ (GLASSMORPHISM) --- */
+.borrow-card {
+    background: rgba(255, 255, 255, 0.07);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 25px;
+    padding: 35px;
+    width: 100%;
+    max-width: 500px;
+    box-shadow: 0 25px 45px rgba(0, 0, 0, 0.4);
+    position: relative;
+}
+
+.borrow-card h2 {
+    text-align: center;
+    color: #4ecca3;
+    font-size: 1.6rem;
+    margin-bottom: 25px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    text-shadow: 0 0 15px rgba(78, 204, 163, 0.3);
+}
+
+/* --- 4. GIAO DIỆN CÁC Ô NHẬP LIỆU --- */
+.input-group {
+    margin-bottom: 18px;
+    position: relative; /* Giữ bảng gợi ý ở đúng vị trí */
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 7px;
+    font-size: 0.85rem;
+    color: #4ecca3;
+    font-weight: 500;
+}
+
+input {
+    width: 100%;
+    padding: 12px 15px;
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    color: #fff;
+    font-size: 1rem;
+    outline: none;
+    transition: 0.3s;
+}
+
+input:focus {
+    border-color: #4ecca3;
+    background: rgba(0, 0, 0, 0.6);
+    box-shadow: 0 0 15px rgba(78, 204, 163, 0.2);
+}
+
+/* Đổi màu placeholder cho dễ nhìn */
+input::placeholder { color: rgba(255,255,255,0.3); }
+
+/* --- 5. DANH SÁCH GỢI Ý (ĐÃ FIX LỖI CHE KHUẤT) --- */
+#suggestionBox {
+    position: absolute;
+    top: calc(100% + 5px);
+    left: 0;
+    width: 100%;
+    background: #1a1a2e; /* Nền tối đặc để không bị lộ nội dung bên dưới */
+    border: 1px solid #4ecca3;
+    border-radius: 12px;
+    max-height: 250px;
+    overflow-y: auto;
+    z-index: 9999; /* Đảm bảo luôn nằm trên mọi thứ */
+    box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+    display: none;
+}
+
+/* Tùy chỉnh thanh cuộn cho bảng gợi ý */
+#suggestionBox::-webkit-scrollbar { width: 6px; }
+#suggestionBox::-webkit-scrollbar-thumb { background: #4ecca3; border-radius: 10px; }
+
+.suggestion-item {
+    display: flex;
+    align-items: center;
+    padding: 12px;
+    cursor: pointer;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    transition: 0.2s;
+}
+
+.suggestion-item:hover {
+    background: rgba(78, 204, 163, 0.15);
+}
+
+.suggestion-item img {
+    width: 40px;
+    height: 55px;
+    object-fit: cover;
+    margin-right: 12px;
+    border-radius: 4px;
+}
+
+/* Trạng thái hết hàng */
+.out-of-stock {
+    filter: grayscale(1);
+    opacity: 0.6;
+    background: rgba(255, 77, 77, 0.05) !important;
+}
+
+/* --- 6. THÔNG BÁO LỖI --- */
+.error-msg {
+    color: #ff4d4d;
+    font-size: 0.8rem;
+    margin-top: 5px;
+    font-style: italic;
+    display: none;
+}
+
+/* --- 7. NHÓM NÚT BẤM --- */
+.btn-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+button#btnConfirm {
+    padding: 15px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(90deg, #4ecca3, #45b291);
+    color: #1a1a2e;
+    font-weight: bold;
+    font-size: 1rem;
+    cursor: pointer;
+    text-transform: uppercase;
+    box-shadow: 0 4px 15px rgba(78, 204, 163, 0.3);
+    transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+button#btnConfirm:hover:not(:disabled) {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(78, 204, 163, 0.5);
+}
+
+button#btnConfirm:disabled {
+    background: #444;
+    color: #888;
+    cursor: not-allowed;
+    box-shadow: none;
+    transform: none;
+}
+
+.btn-back {
+    text-align: center;
+    padding: 10px;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #adb0bb;
+    border-radius: 10px;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: 0.3s;
+}
+
+.btn-back:hover {
+    background: rgba(255, 255, 255, 0.05);
+    color: #fff;
+    border-color: #fff;
+}
+
+/* --- 8. MOBILE --- */
+@media (max-width: 480px) {
+    .borrow-card { padding: 25px 20px; }
+    .borrow-card h2 { font-size: 1.3rem; }
+}

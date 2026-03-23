@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thư viện điện tử NHC</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <h2><i class="fa-solid fa-book-open-reader"></i> Thư viện điện tử NHC</h2>
+            
+            <div class="nav-right">
+                <div class="nav-links">
+                    <a href="#guide"><i class="fa-solid fa-circle-info"></i> Hướng dẫn</a>
+                    <a href="#note"><i class="fa-solid fa-triangle-exclamation"></i> Lưu ý</a>
+                </div>
+                <button onclick="goToPage('login.html')" class="login-btn-nav">
+                    <i class="fa-solid fa-lock"></i> Đăng nhập / Đăng ký
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <header class="hero-section">
+            <h1>📚 Quản Lý Thư Viện NHC</h1>
+            <p class="intro-text">
+                Chào mừng bạn đến với hệ thống quản lý thư viện hiện đại. <br>
+                Nơi giúp bạn quản lý sách, mượn/trả và tài khoản một cách dễ dàng và hiệu quả.
+            </p>
+        </header>
+
+        <div class="menu-container">
+            <div class="menu-card" onclick="goToPage('quanli.html')">
+                <div class="card-icon"><i class="fa-solid fa-layer-group"></i></div>
+                <h3>Quản lý sách</h3>
+                <p>Xem, tìm kiếm và phân loại sách theo khối lớp.</p>
+            </div>
+
+            <div class="menu-card card-muon-tra" onclick="goToPage('muontra.html')">
+                <div class="card-icon"><i class="fa-solid fa-arrows-rotate"></i></div>
+                <h3>Mượn / Trả</h3>
+                <p>Theo dõi lịch sử và trạng thái sách mượn.</p>
+            </div>
+
+            <div class="menu-card card-nguoi-dung" onclick="goToPage('nguoidung.html')">
+                <div class="card-icon"><i class="fa-solid fa-circle-user"></i></div>
+                <h3>Người dùng</h3>
+                <p>Quản lý hồ sơ và thẻ thư viện cá nhân.</p>
+            </div>
+        </div>
+
+        <div id="info-section" class="info-sections">
+            <div id="guide" class="guide-box">
+                <h3><i class="fa-solid fa-book"></i> Hướng dẫn mượn / trả sách</h3>
+                <ul>
+                    <li>Lưu ý: Bạn cần <span class="highlight">Đăng nhập</span> để sử dụng đầy đủ chức năng.</li>
+                    <li>Chọn sách theo lớp hoặc danh mục mong muốn ở phần Quản lý sách.</li>
+                    <li>Bấm vào từng cuốn sách để xem nội dung chi tiết và trạng thái.</li>
+                    <li>Liên hệ bộ phận quản lý thư viện để hoàn tất thủ tục mượn.</li>
+                </ul>
+            </div>
+
+            <div id="note" class="note-box">
+                <h3><i class="fa-solid fa-circle-exclamation"></i> Lưu ý quan trọng</h3>
+                <ul>
+                    <li>Giữ gìn sách cẩn thận, không làm rách, bẩn hay mất sách.</li>
+                    <li>Tuyệt đối không viết vẽ bậy vào nội dung sách.</li>
+                    <li>Trả sách đúng thời hạn quy định để tránh bị phạt.</li>
+                    <li>Trường hợp mất/hỏng phải đền bù theo nội quy thư viện.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script src="index.js"></script>
+</body>
+</html>
